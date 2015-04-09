@@ -1,40 +1,5 @@
 Welcome to the OpenID-Connect-PHP wiki!
 
-SE CASES: Resident and Municipality, Login Flow and 
-
-
-
-
-[THIS IS JUST EVAN LEARNING THE CONCEPTS]
-
-
-1. Liquor License 
-   1. Roles
-      1. Applicant
-         1. Person
-            1. See attached OICD Standards
-            2.  Birthdate
-               1. Data: Birthdate
-               2. Type: String
-               3. Description: End-User’s Birthdate
-            1. Aged 18- 20 years
-               1. Data: Birthdate
-               2. Type: Boolean
-               3. Description: True if End-User has aged 18 years, but less than 20 years, otherwise false. This means the OP has taken affirmative steps to verify against another URI that the End-User has aged between 18-20 years. 
-            1. Aged 21 years
-               1. Data: Birthdate
-               2. Type: Boolean
-               3. Description: True if the End-User has aged 21+ years, otherwise False. This means the OP has taken affirmative steps to verify against another URI that the End-User has aged 21 years.
-            1. Resident of Kansas City
-               1. Locale, See attached OICD Standards
-            1. Non-Felon
-               1. Data: Felon Status 
-               2. Type: boolean
-               3. Description:  False if End-User’s felon status has been verified as non-felon, True if there End-User’s felon status is verified as felon; otherwise False. When this claim is True it means that the End-User provided necessary data to establish felon status and the OP took affirmative measures to confirm the data against other URIs.  
-         1. Payment 
-      1. Regulated Industries in KCMO
-         1.
-
 Email from Dazza to Club MED UMKC Law Team 3-06-2015:
 
 Hi Evan and Paul,
@@ -73,5 +38,25 @@ Ie. Log into nyt with google. Later authorize google to access some Google plus 
 
 Please add this and prior email from last night to the github wiki somewhere (on bottom of page maybe) to keep context. 
 
+Email from Dazza 4-8-2015
+
+Hi Evan,
+
+Where is this written?  Pray-tell in the GitHub repo?  Could you send a link?
+
+To make this simple, try mapping out the interactions between each party, noting the names role consistently through the transaction flow like this:
+1. First map it out just with a "click to auth" for  "login" bare minimum data only (assume that is an auth and access token, and the username and email attributes as only PII or Personally Linked data exchanged; then
+2. Second, map out the exchange like above EXCEPT make the  "click to auth" include BOTH the login data attributes PLUS the rest of the OIDC "Standard Claims" (just scan each of them claim, the profile url, the phone number, address, etc) and note what is to be exchanged.  Assume for both 1 and 2 above that the IdP hold all the data for login and standard claims data to keep it simple.  Now, notice how the contract clauses and the words in the OAuth 2 scope and corresponding 'click this button to authorize access to your protected data resources" language can reasonably be expected to be somewhat different depending on if it just covers case #1 or also needs to cover case #2.  
+3. NOW - assume a SECOND BUTTON to auth a different scope of access called "Your Personal Data Record XYZ" or some such, and postulate it is the criminal records (as you did in class) as a start and further assum the data is in the form of a BLOB (binary large object) like a PDF or MS Word file and not individually machine readable data fields in a structured format such as you have with OIDC login and other standard claims identity attribute date. To make this easy to "get" just think of times when you approve access to a drop box folder to share out a file in dropbox with another service or if you share an Evernote folder or file or if you share a photo or any other service that lets you share any BLOB.  Go Google the web for 5 seconds to find some examples if you can't think of them and just note that this scope is NOT LIKE the first two and it can not be precisely fit to the data.... or I should say the way OAuth 2 is implemented today this is not the common practice because it complicates the intended use and purpose of providers of large-scale multi-purpose and transaction-context neutral services. So, just think: what if this file was NOT held by the IdP and instead was held by MeBox or SecureBox or something just like drop box EXCEPT your team gets to write the OAuth 2 Scope for granting access any way you want (eg you can narrowly tailored the scope to only authorize the third party client to access under a particular TECHNICAL CONSTRAINTS such as a single file and date type in a single directory of a single storage location and further postulate the OAuth 2 Scope operates according to a particular set of LEGAL CONSTRAINTS contained solely in the contracts among the three parties (the individual account-holder, the system provider and the third-party app provider ... aka the "iron triangle" formation that underlies the basic but brilliant new capability afforded by OAuth 2 and downstream innovations like OIDC, UMA, etc).  
+
+
+the tech scope would be constrained to only enable access by the 
+
+
+In this case just mentioned, the legal contracts would need to specify that this scope only applies to XYZ file, right?  The answer is "yes". Playing it through, the tech scope would be constrained to only enable access by the third party app to that one file held by the system provider  - eg if the city is the main "system provider" in the context of this use case and, say, dropbox or mebox etc is the "third party app" provider operating on behalf of a commercial jobs program, then maybe the scope allows the user to auth the app to access and grab a copy of a criminal record held by the agency based on explicit consent and in this case, the data is non-standard and considered just a big fat BLOG to keep it tied to the most common patterns of use and very simple.  
+
+The point of just drawing out each party using the business and technical and legal roles is to be able to play out each scenario and not get anomalous results or miss key variations of likely transactions flows that will happen.  To take advantage of this feature of the BLT method, just play the scenario out by reversing the City and the Third Party App roles like this: Turn the access right the other way around, and the third party provider for instance enables a person to hold a criminal record or health record etc and to authorize access for the city as part of hiring or vetting or something like that.)  - or if the context is the other way around then the  Note what the user would see on the screen and in 1 and 2 and highlight how it should be different and do the same for the corresponding contract language in the user agreement with the IdP and the other agreements (there are 
+
+More later.  Out of time.  Thanks!
 
 
