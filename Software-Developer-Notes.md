@@ -1,6 +1,10 @@
 
 [OC5:OpenID Connect Interop 5](http://osis.idcommons.net/wiki/OC5:OpenID_Connect_Interop_5) has links to OpenID Providers and Relying Parties, as well as tools.
 
+OpenID maintains [A list](http://openid.net/get-an-openid/) of providers.
+
+[OpenID in a Nut Shell](http://nat.sakimura.org/2012/01/20/openid-connect-nutshell/)
+
 # Tested Providers
 
 # Posible Providers
