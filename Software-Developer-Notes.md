@@ -3,7 +3,8 @@
 
 OpenID maintains [A list](http://openid.net/get-an-openid/) of providers.
 
-[OpenID in a Nut Shell](http://nat.sakimura.org/2012/01/20/openid-connect-nutshell/)
+* [OpenID in a Nut Shell](http://nat.sakimura.org/2012/01/20/openid-connect-nutshell/)
+* [OpenID Explained](http://openidexplained.com/)
 
 # Tested Providers
 
@@ -18,7 +19,7 @@ OpenID maintains [A list](http://openid.net/get-an-openid/) of providers.
 
 * [eBay Doc](https://openidconnect.ebay.com/) [OSIS page](http://osis.idcommons.net/wiki/OC5:Oreo)
 * Salesforce OpenID Connect    [OSIS page](http://osis.idcommons.net/wiki/OC5:Salesforce_OpenID_Connect) 
-* Google [OSIS page](http://osis.idcommons.net/wiki/OC5:Google_Deployment)
+* [Google](https://developers.google.com/identity/protocols/OpenIDConnect), [OSIS page](http://osis.idcommons.net/wiki/OC5:Google_Deployment)
 
 ## Products
 
